@@ -21,10 +21,9 @@ pattern, prints boards and feeds the next snapshot into a new invocation;
 the per-cell computation runs in the IR.
 
 Square boards up to 15×15 fit this example's byte-indexed stencil. The
-two formulations differ at the edges: `padded` points outside neighbors
+two formulations differ at the edges. `padded` points outside neighbors
 to a zero byte, and `branch` explicitly selects zero for a sentinel
-index. Both use a dead exterior, not wraparound. Reversing the visit
-order must not change the result because reads and writes are separate.
+index.
 
 | Command argument | Expected behavior |
 |---|---|
@@ -35,7 +34,3 @@ order must not change the result because reads and writes are separate.
 | `toad --steps 2 --rule center-copy` | The starting board remains unchanged |
 | `glider --steps 2 --rule all-dead` | All cells die at the first step |
 
-Try appending `--boundary branch --reverse`. The output should remain the
-same even though the program now contains a branch and visits the cells in a
-different order. The automated test checks the two formulations and visit
-orders on all 512 possible starting boards for 3×3.

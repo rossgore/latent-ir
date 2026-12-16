@@ -57,7 +57,7 @@ Python exceptions and are not IR statuses.
 
 `execute(program, inputs=None)` returns `(status, memory)`. Memory is a
 dictionary mapping region names to immutable bytes. Prior writes remain
-visible after failure; this is **not rollback**. Later statements and
+visible after failure. Later statements and
 iterations do not run.
 
 | Status | Meaning |
